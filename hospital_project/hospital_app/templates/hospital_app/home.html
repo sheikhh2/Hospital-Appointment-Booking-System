@@ -1,0 +1,71 @@
+{% extends 'hospital_app/base.html' %}
+{% block title %}MediCare — Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<div style="background:#1a5276; color:#fff; text-align:center; padding:50px 20px;">
+    <h1 style="font-size:34px; margin-bottom:10px;">Welcome to MediCare Hospital</h1>
+    <p style="font-size:16px; opacity:0.85; margin-bottom:24px;">
+        Book appointments with top doctors easily and quickly.
+    </p>
+    <a href="/book/" class="btn btn-success" style="font-size:16px; padding:12px 32px;">
+        📅 Book an Appointment
+    </a>
+    &nbsp;
+    <a href="/doctors/" class="btn btn-light" style="font-size:16px; padding:12px 32px;">
+        👨‍⚕️ View Doctors
+    </a>
+</div>
+
+<!-- Stats -->
+<div class="container">
+    <div class="grid-3" style="margin-bottom:30px;">
+        <div class="card" style="text-align:center;">
+            <div style="font-size:36px;">🏥</div>
+            <h2 style="color:#1a5276; font-size:28px;">{{ hospitals.count }}</h2>
+            <p>Hospitals</p>
+        </div>
+        <div class="card" style="text-align:center;">
+            <div style="font-size:36px;">👨‍⚕️</div>
+            <h2 style="color:#1a5276; font-size:28px;">{{ doctors.count }}</h2>
+            <p>Specialist Doctors</p>
+        </div>
+        <div class="card" style="text-align:center;">
+            <div style="font-size:36px;">📅</div>
+            <h2 style="color:#1a5276; font-size:28px;">24/7</h2>
+            <p>Online Booking</p>
+        </div>
+    </div>
+
+    <!-- Quick links -->
+    <h2 style="margin-bottom:16px; color:#1a5276;">Our Services</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3>🏥 Hospital Information</h3>
+            <p>View details about our hospital — address, contact, and available departments.</p>
+            <br>
+            <a href="/hospitals/" class="btn btn-primary">View Hospitals</a>
+        </div>
+        <div class="card">
+            <h3>👨‍⚕️ Meet Our Doctors</h3>
+            <p>Browse our specialists across Cardiology, Neurology, Pediatrics, and more.</p>
+            <br>
+            <a href="/doctors/" class="btn btn-primary">View Doctors</a>
+        </div>
+        <div class="card">
+            <h3>📅 Book Appointment</h3>
+            <p>Enter your details and choose a doctor and time slot that works for you.</p>
+            <br>
+            <a href="/book/" class="btn btn-success">Book Now</a>
+        </div>
+        <div class="card">
+            <h3>🔍 My Appointments</h3>
+            <p>Check your appointment status by entering your registered email address.</p>
+            <br>
+            <a href="/my-appointments/" class="btn btn-primary">Check Status</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

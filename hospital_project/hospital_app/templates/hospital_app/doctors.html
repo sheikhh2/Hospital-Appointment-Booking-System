@@ -1,0 +1,40 @@
+{% extends 'hospital_app/base.html' %}
+{% block title %}Doctors — MediCare{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>👨‍⚕️ Our Doctors</h1>
+    <p>Browse our team of experienced specialists.</p>
+</div>
+
+<div class="container">
+    {% if doctors %}
+    <div class="grid-2">
+        {% for doctor in doctors %}
+        <div class="card">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+                <div style="width:52px; height:52px; border-radius:50%; background:#d6eaf8;
+                            display:flex; align-items:center; justify-content:center;
+                            font-size:24px;">👨‍⚕️</div>
+                <div>
+                    <h3 style="margin:0;">Dr. {{ doctor.name }}</h3>
+                    <span class="badge">{{ doctor.specialization }}</span>
+                </div>
+            </div>
+            <p>🏥 <strong>Hospital:</strong> {{ doctor.hospital.name }}</p>
+            <p>📞 {{ doctor.phone }}</p>
+            <p>✉️ {{ doctor.email }}</p>
+            <p>🎓 {{ doctor.experience }} years experience</p>
+            <p>📅 Available: {{ doctor.available_days }}</p>
+            <br>
+            <a href="/book/" class="btn btn-primary">Book Appointment</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <div class="card" style="text-align:center; color:#888;">
+            <p>No doctors added yet. Add them via the <a href="/admin/">Admin Panel</a>.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

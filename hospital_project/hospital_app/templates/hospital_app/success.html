@@ -1,0 +1,18 @@
+{% extends 'hospital_app/base.html' %}
+{% block title %}Appointment Confirmed — MediCare{% endblock %}
+
+{% block content %}
+<div class="container" style="text-align:center; padding-top:60px;">
+    <div class="card" style="max-width:500px; margin:0 auto; padding:40px;">
+        <div style="font-size:64px; margin-bottom:16px;">✅</div>
+        <h2 style="color:#27ae60; margin-bottom:10px;">Appointment Booked!</h2>
+        <p style="color:#555; margin-bottom:24px;">
+            Your appointment has been successfully scheduled.<br>
+            Please check your email or visit <strong>My Appointments</strong> to view the status.
+        </p>
+        <a href="/" class="btn btn-primary">🏠 Back to Home</a>
+        &nbsp;
+        <a href="/my-appointments/" class="btn btn-light">📋 My Appointments</a>
+    </div>
+</div>
+{% endblock %}

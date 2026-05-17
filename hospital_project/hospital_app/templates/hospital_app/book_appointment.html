@@ -1,0 +1,73 @@
+{% extends 'hospital_app/base.html' %}
+{% block title %}Book Appointment — MediCare{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📅 Book an Appointment</h1>
+    <p>Fill in your details to schedule a visit with a doctor.</p>
+</div>
+
+<div class="container">
+    <div class="card" style="max-width:680px; margin:0 auto;">
+        <h3 style="margin-bottom:20px;">Patient & Appointment Details</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <h4 style="color:#1a5276; margin-bottom:12px; font-size:15px;">👤 Patient Information</h4>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    {{ form.patient_name }}
+                    {% if form.patient_name.errors %}
+                        <span style="color:red; font-size:12px;">{{ form.patient_name.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label>Age *</label>
+                    {{ form.patient_age }}
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Email *</label>
+                    {{ form.patient_email }}
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    {{ form.patient_phone }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Reason / Symptoms *</label>
+                {{ form.problem }}
+            </div>
+
+            <hr style="margin:20px 0; border:none; border-top:1px solid #eee;">
+
+            <h4 style="color:#1a5276; margin-bottom:12px; font-size:15px;">🩺 Appointment Details</h4>
+            <div class="form-group">
+                <label>Select Doctor *</label>
+                {{ form.doctor }}
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Preferred Date *</label>
+                    {{ form.appointment_date }}
+                </div>
+                <div class="form-group">
+                    <label>Preferred Time *</label>
+                    {{ form.appointment_time }}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success" style="width:100%; padding:12px; font-size:15px;">
+                ✅ Confirm Appointment
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

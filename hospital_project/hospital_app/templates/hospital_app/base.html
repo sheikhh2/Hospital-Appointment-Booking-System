@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MediCare Hospital{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* ── NAVBAR ── */
+        nav {
+            background: #1a5276;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+        nav .logo {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        nav .logo span { color: #5dade2; }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 6px;
+        }
+        nav ul a {
+            color: #ccc;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        nav ul a:hover, nav ul a.active {
+            background: #2e86c1;
+            color: #fff;
+        }
+
+        /* ── MESSAGES ── */
+        .messages {
+            max-width: 900px;
+            margin: 16px auto 0;
+            padding: 0 20px;
+        }
+        .alert {
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .alert-success { background: #d5f5e3; color: #1e8449; border-left: 4px solid #27ae60; }
+        .alert-error   { background: #fadbd8; color: #922b21; border-left: 4px solid #e74c3c; }
+
+        /* ── MAIN CONTENT ── */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* ── CARD ── */
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            color: #1a5276;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .card p { color: #555; font-size: 14px; line-height: 1.6; }
+
+        /* ── BADGE ── */
+        .badge {
+            display: inline-block;
+            background: #d6eaf8;
+            color: #1a5276;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ── BUTTON ── */
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.85; }
+        .btn-primary { background: #1a5276; color: #fff; }
+        .btn-success { background: #27ae60; color: #fff; }
+        .btn-light   { background: #eaf0fb; color: #1a5276; }
+
+        /* ── FORM ── */
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #444;
+        }
+        .form-control {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #ccd;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-control:focus { border-color: #2e86c1; }
+
+        /* ── GRID ── */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+        /* ── PAGE HEADER ── */
+        .page-header {
+            background: #1a5276;
+            color: #fff;
+            padding: 28px 30px;
+            margin-bottom: 30px;
+        }
+        .page-header h1 { font-size: 26px; }
+        .page-header p  { font-size: 14px; opacity: 0.8; margin-top: 4px; }
+
+        /* ── TABLE ── */
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: #1a5276; color: #fff; padding: 10px 14px; text-align: left; }
+        td { padding: 10px 14px; border-bottom: 1px solid #eee; }
+        tr:hover td { background: #f0f4f8; }
+
+        /* ── STATUS ── */
+        .status-Pending   { color: #e67e22; font-weight: 600; }
+        .status-Confirmed { color: #27ae60; font-weight: 600; }
+        .status-Cancelled { color: #e74c3c; font-weight: 600; }
+
+        /* ── FOOTER ── */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 13px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 650px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            nav ul { gap: 2px; }
+            nav ul a { padding: 6px 10px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="logo" href="/">Medi<span>Care</span></a>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/hospitals/">Hospitals</a></li>
+        <li><a href="/doctors/">Doctors</a></li>
+        <li><a href="/book/">Book Appointment</a></li>
+        <li><a href="/my-appointments/">My Appointments</a></li>
+    </ul>
+</nav>
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>
+    &copy; 2024 MediCare Hospital System &nbsp;
+    
+</footer>
+
+</body>
+</html>
